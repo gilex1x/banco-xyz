@@ -7,7 +7,7 @@ jest.mock('@/env', () => ({
   },
 }));
 
-describe('authService', () => {
+describe('Test auth services', () => {
   const credentials: LoginRequest = {
     email: 'gabriel@topaz.com',
     password: '1111',

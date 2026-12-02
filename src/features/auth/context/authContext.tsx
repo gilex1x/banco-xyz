@@ -1,7 +1,6 @@
-import { createContext, useContext, useCallback, useState } from 'react';
+import { createContext, useContext, useCallback, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { authService } from '@/features/auth/autService';
-//import type {User} from '../types/user';
 import type { LoginRequest, User } from '@/api/types';
 
 interface AuthContextValue {
@@ -20,7 +19,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<User | null>(null);
 
     const login = useCallback(async (credentials: LoginRequest) => {
-        // Call your login API here and get the token and user data
+
         const response = await authService.login(credentials);
         setToken(response.token);
         setUser(response.user);
@@ -31,7 +30,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(null);
     }, []);
 
-    return <AuthContext.Provider value={{ token, user, isAuthenticated: !!token, login, logout }}>
+    const contextValue = useMemo(
+        () => ({
+            token,
+            user,
+            isAuthenticated: !!token,
+            login,
+            logout,
+        }),
+        [token, user, login, logout]
+    );
+
+    return <AuthContext.Provider value={contextValue}>
         {children}
     </AuthContext.Provider>
 
