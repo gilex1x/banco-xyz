@@ -1,7 +1,4 @@
 
-export const TOKEN_STORAGE_KEY = 'bancoxyz_token';
-export const USER_STORAGE_KEY = 'bancoxyz_user';
-
 let headers: Record<string, string> = {
   'Content-Type': 'application/json',
 };

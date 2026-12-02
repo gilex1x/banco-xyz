@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { AuthProvider, useAuth } from './authContext';
 import { authService } from '@/features/auth/autService';
-import type { LoginRequest, LoginResponse } from '@/features/auth/types';
+import type { LoginRequest, LoginResponse } from '@/api/types';
 
 jest.mock('@/features/auth/autService', () => ({
   authService: {

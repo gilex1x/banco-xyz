@@ -1,5 +1,5 @@
 import { authService } from './autService';
-import type { LoginRequest, LoginResponse } from './types';
+import type { LoginRequest, LoginResponse } from '../../api/types';
 
 jest.mock('@/env', () => ({
   env: {

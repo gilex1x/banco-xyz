@@ -1,9 +1,9 @@
 import {env} from '@/env';
-import type { LoginResponse } from '../auth/types';
 import { getHeaders } from '@/api';
+import type { BalanceResponse } from '@/api/types';
 
 export const balanceService ={
-    getBalance: async (): Promise<LoginResponse> => {
+    getBalance: async (): Promise<BalanceResponse> => {
         const response = await fetch(env.apiBalanceUrl, {
             method: 'GET',
             headers: getHeaders(),

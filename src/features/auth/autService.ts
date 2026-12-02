@@ -1,6 +1,6 @@
 import {env} from '@/env';
 import { setAuthToken, clearAuthToken } from '@/api';
-import type { LoginRequest, LoginResponse } from './types';
+import type { LoginRequest, LoginResponse } from '../../api/types';
 
 export const authService = {
     login: async (data: LoginRequest): Promise<LoginResponse> => {

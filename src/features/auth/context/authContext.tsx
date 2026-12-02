@@ -2,7 +2,7 @@ import { createContext, useContext, useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
 import { authService } from '@/features/auth/autService';
 //import type {User} from '../types/user';
-import type { LoginRequest, User } from '@/features/auth/types';
+import type { LoginRequest, User } from '@/api/types';
 
 interface AuthContextValue {
     user: User | null;
