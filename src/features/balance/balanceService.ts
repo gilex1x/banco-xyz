@@ -1,4 +1,4 @@
-import {env} from '@/env';
+import {env} from '@/api/env';
 import { getHeaders } from '@/api';
 import type { BalanceResponse } from '@/api/types';
 

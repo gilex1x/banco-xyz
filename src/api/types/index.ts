@@ -1,19 +1,25 @@
 
-enum TransactionStatus {
-  SUSCESS = "success",
+export enum TransactionStatus {
+  SUCCESS = "success",
   ERROR = "error",
 }
+
 export interface User {
-  id?: number;
-  name?: string;
-  email?: string;
-  document?: string;
+  id: number;
+  name: string;
+  email: string;
 }
+
+export interface Payeer {
+  document: string;
+  name: string;
+}
+
 export interface Transaction {
   value: number;
+  date: string;
   currency: string;
-  payeer: User;
-  transferDate: string;
+  payeer: Payeer;
 }
 
 export interface LoginRequest {
@@ -27,8 +33,8 @@ export interface LoginResponse {
 }
 
 export interface BalanceResponse {
-  balance: number;
   currency: string;
+  accountBalance: number;
 }
 
 export interface TransactionRequest {
@@ -38,9 +44,7 @@ export interface TransactionRequest {
   transferDate: string;
 }
 
-export interface TransactionListReponse {
-  transactions: Transaction[];
-}
+export type TransactionListResponse = Transaction[];
 
 export interface CreateTransactionResponse {
   status: TransactionStatus;
