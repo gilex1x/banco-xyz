@@ -22,6 +22,10 @@ const config: Config = {
           verbatimModuleSyntax: false,
           strict: true,
           skipLibCheck: true,
+          baseUrl: '.',
+          paths: {
+            '@/*': ['src/*'],
+          },
           types: ['jest', '@testing-library/jest-dom', 'node', 'vite/client']
         },
       },
