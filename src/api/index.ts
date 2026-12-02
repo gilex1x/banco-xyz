@@ -13,3 +13,7 @@ export function setAuthToken(token: string) {
 export function clearAuthToken() {
   delete headers['Authorization'];
 }
+
+export function getHeaders() {
+  return headers;
+}

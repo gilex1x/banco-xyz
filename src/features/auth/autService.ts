@@ -1,4 +1,5 @@
 import {env} from '@/env';
+import { setAuthToken, clearAuthToken } from '@/api';
 import type { LoginRequest, LoginResponse } from './types';
 
 export const authService = {
@@ -15,6 +16,11 @@ export const authService = {
             throw new Error('Failed to login');
         }
 
-        return response.json();
+        const loginResponse = await response.json();
+        setAuthToken(loginResponse.token);
+        return loginResponse;
+    },
+    logout: () => {
+        clearAuthToken();
     }
 }
