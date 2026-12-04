@@ -10,13 +10,11 @@ import { useAuth } from '@/features/auth/context/authContext';
 
 const NAV_ITEMS = [
   { name: 'Inicio', to: '/balance', icon: HomeIcon },
-  { name: 'Transferencias', to: '/transfer', icon: ArrowsRightLeftIcon },
+  { name: 'Transferencias', to: '/transfer', icon : ArrowsRightLeftIcon },
   { name: 'Nueva Transferencia', to: '/transfer/new', icon: PaperAirplaneIcon },
 ];
 
-/**
- * Shared dashboard shell with responsive sidebar navigation and sign-out action.
- */
+
 export const DashboardLayout = () => {
   const { logout } = useAuth();
 

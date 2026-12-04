@@ -21,9 +21,7 @@ const formatCurrency = (value: number, currency: string): string => {
   }
 };
 
-/**
- * Responsive transfer list table styled after the Next.js Dashboard invoices table.
- */
+
 export const TransferTable = ({
   transfers,
   isLoading,

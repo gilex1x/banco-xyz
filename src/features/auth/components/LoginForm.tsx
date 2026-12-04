@@ -13,15 +13,12 @@ interface LoginFormProps {
   onSubmit: (credentials: LoginRequest) => Promise<void>;
 }
 
-/**
- * Email and password login form styled after the Next.js Dashboard auth card.
- */
 export const LoginForm = ({ onSubmit }: LoginFormProps) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const validate = (): boolean => {
     const errors: { email?: string; password?: string } = {};

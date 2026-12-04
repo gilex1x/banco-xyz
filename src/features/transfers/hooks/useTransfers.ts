@@ -16,7 +16,7 @@ export const useTransfers = (): UseTransfersResult => {
   const [transfers, setTransfers] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const isMountedRef = useRef(true);
+  const isMountedRef = useRef<boolean>(true);
 
   const fetchTransfers = useCallback(async () => {
     setIsLoading(true);

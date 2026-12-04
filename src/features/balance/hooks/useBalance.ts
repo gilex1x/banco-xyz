@@ -9,14 +9,12 @@ interface UseBalanceResult {
   refetch: () => Promise<void>;
 }
 
-/**
- * Fetches and manages the current user's account balance.
- */
+
 export const useBalance = (): UseBalanceResult => {
   const [balance, setBalance] = useState<BalanceResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const isMountedRef = useRef(true);
+  const isMountedRef = useRef<boolean>(true);
 
   const fetchBalance = useCallback(async () => {
     setIsLoading(true);

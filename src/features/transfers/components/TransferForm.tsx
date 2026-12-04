@@ -39,9 +39,7 @@ const formatBalance = (amount: number, currency: string): string => {
   }
 };
 
-/**
- * Form to perform an immediate transfer or schedule one for a future date.
- */
+
 export const TransferForm = ({
   onSubmit,
   onCancel,
@@ -52,10 +50,10 @@ export const TransferForm = ({
   isBalanceLoading = false,
 }: TransferFormProps) => {
   const today = getTodayISO();
-  const [payeerDocument, setPayeerDocument] = useState('');
-  const [value, setValue] = useState('');
-  const [currency, setCurrency] = useState('USD');
-  const [transferDate, setTransferDate] = useState(today);
+  const [payeerDocument, setPayeerDocument] = useState<string>('');
+  const [value, setValue] = useState<string>('');
+  const [currency, setCurrency] = useState<string>('USD');
+  const [transferDate, setTransferDate] = useState<string>(today);
   const [fieldErrors, setFieldErrors] = useState<{
     payeerDocument?: string;
     value?: string;

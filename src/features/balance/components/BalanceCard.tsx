@@ -21,9 +21,7 @@ const formatAmount = (amount: number, currency: string): string => {
   }
 };
 
-/**
- * Displays the user's current account balance in an Acme-styled summary card.
- */
+
 export const BalanceCard = ({
   balance,
   isLoading,
