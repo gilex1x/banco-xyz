@@ -4,6 +4,7 @@ import { BalancePage } from '@/features/balance/pages/BalancePage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { TransferPage } from '@/features/transfers/pages/TransferPage';
 import { LandingPage } from '@/app/Landing';
+import { DashboardLayout } from '@/shared/components/DashboardLayout';
 import { useAuth } from '@/features/auth/context/authContext';
 
 export const Router = () => {
@@ -18,8 +19,10 @@ export const Router = () => {
                 </Route>
 
                 <Route element={<ProtectedRoute isAllowed={isAuthenticated} redirectTo="/login" />}>
-                    <Route path="/balance" element={<BalancePage />} />
-                    <Route path="/transfer" element={<TransferPage />} />
+                    <Route element={<DashboardLayout />}>
+                        <Route path="/balance" element={<BalancePage />} />
+                        <Route path="/transfer" element={<TransferPage />} />
+                    </Route>
                 </Route>
 
                 <Route path="*" element={<Navigate to="/" replace />} />
