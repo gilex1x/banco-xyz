@@ -37,9 +37,12 @@ export const TransferPage = () => {
   }, [transfers, filters]);
 
   return (
-    <div className="w-full">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-xl text-gray-900 md:text-2xl">
+    <section aria-labelledby="transfers-page-title" className="w-full">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <h1
+          id="transfers-page-title"
+          className="font-display text-xl text-gray-900 md:text-2xl"
+        >
           Transferencias
         </h1>
         <Link
@@ -49,7 +52,7 @@ export const TransferPage = () => {
           <span>Nueva transferencia</span>
           <PlusIcon className="h-5 w-5" aria-hidden="true" />
         </Link>
-      </div>
+      </header>
 
       <TransferFilters
         filters={filters}
@@ -63,6 +66,6 @@ export const TransferPage = () => {
         error={error}
         onRetry={() => void refetch()}
       />
-    </div>
+    </section>
   );
 };

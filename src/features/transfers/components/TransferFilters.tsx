@@ -29,7 +29,11 @@ export const TransferFilters = ({
   const hasActiveFilters = Boolean(filters.recipient || filters.amount || filters.date);
 
   return (
-    <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-4">
+    <section
+      role="search"
+      aria-label="Filtrar transferencias"
+      className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-4"
+    >
       <div className="relative">
         <label htmlFor="filter-recipient" className="sr-only">
           Filtrar por destinatario
@@ -95,6 +99,6 @@ export const TransferFilters = ({
         <XMarkIcon className="h-4 w-4" aria-hidden="true" />
         <span>Limpiar filtros</span>
       </Button>
-    </div>
+    </section>
   );
 };
