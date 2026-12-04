@@ -71,32 +71,37 @@ export const TransferTable = ({
     <div className="flow-root">
       <div className="inline-block min-w-full align-middle">
         <div className="rounded-lg bg-gray-50 p-2 md:pt-0">
-          <div className="md:hidden">
+          <ul className="space-y-2 md:hidden" aria-label="Lista de transferencias">
             {transfers.map((transfer, index) => (
-              <div
+              <li
                 key={`${transfer.payeer.document}-${transfer.date}-${index}`}
-                className="mb-2 w-full rounded-md bg-white p-4 last:mb-0"
+                className="w-full rounded-md bg-white p-4"
               >
-                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                  <div>
-                    <p className="font-medium text-gray-900">{transfer.payeer.name}</p>
-                    <p className="text-xs text-gray-500">Doc: {transfer.payeer.document}</p>
+                <article>
+                  <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+                    <div>
+                      <p className="font-medium text-gray-900">{transfer.payeer.name}</p>
+                      <p className="text-xs text-gray-500">Doc: {transfer.payeer.document}</p>
+                    </div>
+                    <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-blue-600">
+                      {transfer.currency}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-blue-600">
-                    {transfer.currency}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between pt-3">
-                  <p className="text-lg font-semibold text-gray-900">
-                    {formatCurrency(transfer.value, transfer.currency)}
-                  </p>
-                  <p className="text-sm text-gray-500">{transfer.date}</p>
-                </div>
-              </div>
+                  <div className="flex items-center justify-between pt-3">
+                    <p className="text-lg font-semibold text-gray-900">
+                      {formatCurrency(transfer.value, transfer.currency)}
+                    </p>
+                    <time dateTime={transfer.date} className="text-sm text-gray-500">
+                      {transfer.date}
+                    </time>
+                  </div>
+                </article>
+              </li>
             ))}
-          </div>
+          </ul>
 
           <table className="hidden min-w-full text-gray-900 md:table">
+            <caption className="sr-only">Historial de transferencias realizadas</caption>
             <thead className="rounded-lg text-left text-sm font-normal">
               <tr>
                 <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
@@ -129,7 +134,7 @@ export const TransferTable = ({
                     {formatCurrency(transfer.value, transfer.currency)}
                   </td>
                   <td className="whitespace-nowrap px-3 py-3 text-gray-500">
-                    {transfer.date}
+                    <time dateTime={transfer.date}>{transfer.date}</time>
                   </td>
                 </tr>
               ))}
