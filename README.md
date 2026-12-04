@@ -2,6 +2,8 @@
 
 Aplicación web de banca digital desarrollada con **React**, **TypeScript**, **Vite** y **Tailwind CSS**, organizada bajo **Screaming Architecture** por dominios de negocio (`auth`, `balance`, `transfers`).
 
+**Demo en vivo (Vercel):** [https://banco-xyz-pied.vercel.app/](https://banco-xyz-pied.vercel.app/)
+
 ---
 
 ## Stack Tecnológico
@@ -36,7 +38,7 @@ Aplicación web de banca digital desarrollada con **React**, **TypeScript**, **V
    VITE_API_TRANSFER_URL=/api/transfer
    VITE_API_TRANSFER_LIST_URL=/api/transfer-list
    ```
-   > En [vite.config.ts](vite.config.ts), `createApiProxy` redirige `/api/*` en `dev` y `preview` hacia los microservicios en AWS API Gateway, ordenando las rutas por especificidad para evitar colisiones de prefijos (`/api/transfer-list` antes que `/api/transfer`).
+   > En desarrollo y preview, [vite.config.ts](vite.config.ts) (`createApiProxy`) redirige `/api/*` hacia los microservicios en AWS API Gateway, ordenando las rutas por especificidad para evitar colisiones de prefijos (`/api/transfer-list` antes que `/api/transfer`). En producción sobre Vercel, [vercel.json](vercel.json) replica estos `rewrites` junto con el fallback SPA hacia `index.html`.
 
 ---
 
