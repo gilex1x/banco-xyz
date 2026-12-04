@@ -9,7 +9,7 @@ jest.mock('@/features/balance/balanceService', () => ({
   },
 }));
 
-describe('useBalance', () => {
+describe('Test useBalance hooks', () => {
   const mockBalance: BalanceResponse = {
     currency: 'USD',
     accountBalance: 1500,
