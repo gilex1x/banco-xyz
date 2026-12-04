@@ -1,16 +1,10 @@
-import { Navigate } from 'react-router-dom';
-
+import { Navigate, Outlet } from 'react-router-dom';
 
 type ProtectedRouteProps = {
-    children?: React.ReactNode;
-    isAuthenticated: boolean;
+    isAllowed: boolean;
+    redirectTo?: string;
 };
 
-export const ProtectedRoute = ({ children, isAuthenticated }: ProtectedRouteProps) => {
-    if (!isAuthenticated) {
-        return <Navigate to="/" replace />;
-    }
-
-    return <>{children}</>;
-
-}
+export const ProtectedRoute = ({ isAllowed, redirectTo = '/login' }: ProtectedRouteProps) => {
+    return isAllowed ? <Outlet /> : <Navigate to={redirectTo} replace />;
+};

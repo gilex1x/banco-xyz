@@ -1,4 +1,4 @@
-import { Routes, Route, BrowserRouter } from 'react-router-dom';
+import { Routes, Route, BrowserRouter, Navigate } from 'react-router-dom';
 import { ProtectedRoute } from './ProtectedRoute';
 import { BalancePage } from '@/features/balance/pages/BalancePage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
@@ -11,26 +11,19 @@ export const Router = () => {
     return (
         <BrowserRouter>
             <Routes>
-                <Route index path="/" element={<LandingPage />} />
-                <Route path="/login"
-                    element={
-                        <ProtectedRoute isAuthenticated={!isAuthenticated}>
-                            <LoginPage />
-                        </ProtectedRoute>}
-                />
-                <Route path="/balance"
-                    element={
-                        <ProtectedRoute isAuthenticated={isAuthenticated}>
-                            <BalancePage />
-                        </ProtectedRoute>}
-                />
-                <Route path="/transfer"
-                    element={
-                        <ProtectedRoute isAuthenticated={isAuthenticated}>
-                            <TransferPage />
-                        </ProtectedRoute>}
-                />
+                <Route path="/" element={<LandingPage />} />
+
+                <Route element={<ProtectedRoute isAllowed={!isAuthenticated} redirectTo="/balance" />}>
+                    <Route path="/login" element={<LoginPage />} />
+                </Route>
+
+                <Route element={<ProtectedRoute isAllowed={isAuthenticated} redirectTo="/login" />}>
+                    <Route path="/balance" element={<BalancePage />} />
+                    <Route path="/transfer" element={<TransferPage />} />
+                </Route>
+
+                <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </BrowserRouter>
-    )
-}
+    );
+};
