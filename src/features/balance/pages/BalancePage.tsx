@@ -9,9 +9,12 @@ export const BalancePage = () => {
   const { balance, isLoading, error, refetch } = useBalance();
 
   return (
-    <div className="w-full">
-      <div className="mb-6">
-        <h1 className="font-display text-xl text-gray-900 md:text-2xl">
+    <section aria-labelledby="balance-page-title" className="w-full">
+      <header className="mb-6">
+        <h1
+          id="balance-page-title"
+          className="font-display text-xl text-gray-900 md:text-2xl"
+        >
           Panel Principal
         </h1>
         {user?.name && (
@@ -19,7 +22,7 @@ export const BalancePage = () => {
             Bienvenido, <span className="font-medium text-gray-700">{user.name}</span>
           </p>
         )}
-      </div>
+      </header>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <BalanceCard
@@ -29,11 +32,16 @@ export const BalancePage = () => {
           onRetry={() => void refetch()}
         />
 
-        <div className="rounded-xl bg-gray-50 p-2 shadow-sm">
-          <div className="flex items-center gap-2 p-4">
+        <article
+          aria-labelledby="account-holder-title"
+          className="rounded-xl bg-gray-50 p-2 shadow-sm"
+        >
+          <header className="flex items-center gap-2 p-4">
             <UserCircleIcon className="h-5 w-5 text-gray-700" aria-hidden="true" />
-            <h2 className="text-sm font-medium text-gray-700">Titular de la cuenta</h2>
-          </div>
+            <h2 id="account-holder-title" className="text-sm font-medium text-gray-700">
+              Titular de la cuenta
+            </h2>
+          </header>
           <div className="rounded-xl bg-white px-4 py-8 text-center">
             <p className="truncate text-lg font-semibold text-gray-900">
               {user?.name ?? 'Usuario BancoXYZ'}
@@ -42,13 +50,18 @@ export const BalancePage = () => {
               <p className="mt-1 truncate text-xs text-gray-500">{user.email}</p>
             )}
           </div>
-        </div>
+        </article>
 
-        <div className="rounded-xl bg-gray-50 p-2 shadow-sm">
-          <div className="flex items-center gap-2 p-4">
+        <article
+          aria-labelledby="movements-card-title"
+          className="rounded-xl bg-gray-50 p-2 shadow-sm"
+        >
+          <header className="flex items-center gap-2 p-4">
             <ArrowsRightLeftIcon className="h-5 w-5 text-gray-700" aria-hidden="true" />
-            <h2 className="text-sm font-medium text-gray-700">Movimientos</h2>
-          </div>
+            <h2 id="movements-card-title" className="text-sm font-medium text-gray-700">
+              Movimientos
+            </h2>
+          </header>
           <div className="flex flex-col items-center justify-center rounded-xl bg-white px-4 py-6 text-center">
             <p className="mb-3 text-xs text-gray-500">
               Consulta tu historial de transferencias realizadas.
@@ -60,8 +73,8 @@ export const BalancePage = () => {
               Ver transferencias
             </Link>
           </div>
-        </div>
+        </article>
       </div>
-    </div>
+    </section>
   );
 };

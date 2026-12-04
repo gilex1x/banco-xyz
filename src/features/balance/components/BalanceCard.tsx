@@ -31,18 +31,23 @@ export const BalanceCard = ({
   onRetry,
 }: BalanceCardProps) => {
   return (
-    <div className="rounded-xl bg-gray-50 p-2 shadow-sm">
-      <div className="flex items-center justify-between p-4">
+    <article
+      aria-labelledby="balance-card-title"
+      className="rounded-xl bg-gray-50 p-2 shadow-sm"
+    >
+      <header className="flex items-center justify-between p-4">
         <div className="flex items-center gap-2">
           <BanknotesIcon className="h-5 w-5 text-gray-700" aria-hidden="true" />
-          <h2 className="text-sm font-medium text-gray-700">Saldo disponible</h2>
+          <h2 id="balance-card-title" className="text-sm font-medium text-gray-700">
+            Saldo disponible
+          </h2>
         </div>
         {balance && (
           <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-blue-600">
             {balance.currency}
           </span>
         )}
-      </div>
+      </header>
 
       <div className="truncate rounded-xl bg-white px-4 py-8 text-center">
         {isLoading && (
@@ -72,6 +77,6 @@ export const BalanceCard = ({
           </p>
         )}
       </div>
-    </div>
+    </article>
   );
 };
