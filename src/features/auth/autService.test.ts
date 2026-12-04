@@ -1,7 +1,7 @@
 import { authService } from './autService';
 import type { LoginRequest, LoginResponse } from '../../api/types';
 
-jest.mock('@/env', () => ({
+jest.mock('@/api/env', () => ({
   env: {
     apiLoginUrl: 'https://api.example.com/login',
   },
