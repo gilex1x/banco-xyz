@@ -133,7 +133,8 @@ export const TransferForm = ({
           </div>
         )}
 
-        <div className="space-y-4">
+        <fieldset className="space-y-4">
+          <legend className="sr-only">Datos de la transferencia</legend>
           <Input
             label="Documento del destinatario"
             name="payeerDocument"
@@ -207,7 +208,7 @@ export const TransferForm = ({
               </p>
             )}
           </div>
-        </div>
+        </fieldset>
 
         {submitError && (
           <div className="mt-4 flex items-center gap-2 text-sm text-red-600">

@@ -26,21 +26,29 @@ export const CreateTransferPage = () => {
   };
 
   return (
-    <div className="w-full max-w-2xl">
-      <nav aria-label="Breadcrumb" className="mb-6 flex text-xl md:text-2xl">
-        <ol className="flex font-display">
-          <li className="text-gray-500">
-            <Link to="/transfer" className="hover:text-gray-700">
-              Transferencias
-            </Link>
-            <span className="mx-3 inline-block">/</span>
-          </li>
-          <li className="text-gray-900">Nueva transferencia</li>
-        </ol>
-      </nav>
+    <section aria-labelledby="create-transfer-title" className="w-full max-w-2xl">
+      <header className="mb-6">
+        <nav aria-label="Breadcrumb" className="flex text-xl md:text-2xl">
+          <ol className="flex font-display">
+            <li className="text-gray-500">
+              <Link to="/transfer" className="hover:text-gray-700">
+                Transferencias
+              </Link>
+              <span className="mx-3 inline-block" aria-hidden="true">
+                /
+              </span>
+            </li>
+            <li aria-current="page" className="text-gray-900">
+              <h1 id="create-transfer-title" className="inline font-normal">
+                Nueva transferencia
+              </h1>
+            </li>
+          </ol>
+        </nav>
+      </header>
 
       {isSuccess ? (
-        <div className="rounded-lg bg-gray-50 p-6">
+        <section aria-live="polite" className="rounded-lg bg-gray-50 p-6">
           <div className="flex items-start gap-3 rounded-lg bg-white p-6 shadow-sm">
             <CheckCircleIcon
               className="h-7 w-7 shrink-0 text-green-600"
@@ -63,7 +71,7 @@ export const CreateTransferPage = () => {
               </div>
             </div>
           </div>
-        </div>
+        </section>
       ) : (
         <TransferForm
           onSubmit={handleSubmit}
@@ -80,6 +88,6 @@ export const CreateTransferPage = () => {
           isBalanceLoading={isBalanceLoading}
         />
       )}
-    </div>
+    </section>
   );
 };
