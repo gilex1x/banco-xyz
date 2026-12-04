@@ -1,267 +1,154 @@
-## Prueba Práctica para Desarrollador Front-End - BancoXYZ
+# BancoXYZ — Prueba Técnica Front-End
 
-**Objetivo:**
-Desarrollar una aplicación web básica en React que incluya las funcionalidades esenciales descritas en el proyecto "BancoXYZ".
-
-**Instrucciones:**
-* Tendrás una semana para completar esta prueba.
-* Utiliza React (sin frameworks como Next.js o Remix) para desarrollar la aplicación.
-* Sube el código a un repositorio Git y comparte el enlace al finalizar.
+Aplicación web de banca digital desarrollada con **React**, **TypeScript**, **Vite** y **Tailwind CSS**, organizada bajo **Screaming Architecture** por dominios de negocio (`auth`, `balance`, `transfers`).
 
 ---
 
-### Requisitos de la Aplicación
+## Stack Tecnológico
 
-1. **Configuración Inicial:**
-   * **a.** Configura un nuevo proyecto React utilizando Create React App. (Se utilizo `pnpm create vite` ya que Create React App se encuentra DEPRECATED)
-   * **b.** Asegúrate de que todas las dependencias necesarias estén listadas en el archivo `package.json`.
-2. **Funcionalidad de Login:**
-   * **a.** Implementa una pantalla de inicio de sesión funcional.
-   * **b.** Permite que los usuarios inicien sesión usando un correo electrónico y una contraseña.
-3. **Visualización del Saldo:**
-   * **a.** Después de iniciar sesión, redirige a los usuarios a la página de inicio.
-   * **b.** Crea un componente que muestre el saldo actual del usuario.
-4. **Transferencias Bancarias:**
-   * **a.** Implementa una pantalla donde los usuarios puedan realizar transferencias bancarias. Incluye campos para el monto de la transferencia y el destinatario.
-   * **b.** Agrega la funcionalidad para programar transferencias para una fecha futura.
-5. **Listado de Transferencias:**
-   * **a.** Crea una pantalla que liste todas las transferencias realizadas. Incluye información como destinatario, monto y fecha.
-   * **b.** Implementa la funcionalidad de filtrado por nombre del destinatario, monto y fecha.
-6. **Pruebas Unitarias:**
-   * **a.** Configura un entorno de pruebas utilizando Jest y React Testing Library.
-   * **b.** Asegúrate de que las pruebas cubran casos importantes y se ejecuten correctamente.
+- **UI & Framework:** React 19, TypeScript, Vite 8
+- **Enrutamiento:** React Router DOM 7
+- **Estilos e Iconografía:** Tailwind CSS v4 (`@tailwindcss/vite`), Heroicons (`@heroicons/react`)
+- **Pruebas Unitarias:** Jest 30, React Testing Library, `ts-jest`, `jest-environment-jsdom`
+- **Gestor de paquetes:** `pnpm`
 
 ---
 
-### Criterios de Evaluación
+## Requisitos Previos
 
-* **Funcionalidad:** La aplicación cumple con todos los requisitos especificados.
-* **Código:** Claridad, organización y buenas prácticas de codificación.
-* **Interfaz de Usuario:** Diseño y usabilidad da la interfaz.
-* **Pruebas:** Implementación y cobertura de pruebas unitarias.
-
-**Commits en Git:**
-* **Frecuencia:** Uso consistente de commits durante el desarrollo.
-* **Claridad:** Mensajes de commit claros y descritivos que reflejen los cambios realizados.
-* **Estructura:** Uso de commits atómicos que faciliten el seguimiento de las modificaciones en el código.
-
-**Documentación:**
-* Crea un archivo `README` en el repositorio Git con instrucciones sobre cómo instalar, ejecutar la aplicación y correr las pruebas.
-
-**Entrega:**
-* Envía el enlace del repositorio a: `mgsantos8@topazevolution.com`
-
-¡Buena suerte y diviértete programando!
+- **Node.js** (v20 o superior recomendado)
+- **pnpm** (`npm install -g pnpm`)
 
 ---
 
-## Documentación de la API - BancoXYZ
+## Instalación y Configuración
 
-### Endpoints de la API
+1. **Clonar el repositorio e instalar dependencias:**
+   ```bash
+   pnpm install
+   ```
 
-#### 1. Autenticación
-**`POST /login`**
-Realiza el inicio de sesión del usuario.
-* **API Endpoint:** `https://qf5k9fspl0.execute-api.us-east-1.amazonaws.com/default/login`
+2. **Configurar las variables de entorno:**
+   Crea o verifica el archivo `.env` en la raíz del proyecto con las rutas de los endpoints (por defecto apuntan al proxy local de Vite para evitar errores de CORS):
+   ```env
+   VITE_API_LOGIN_URL=/api/login
+   VITE_API_BALANCE_URL=/api/balance
+   VITE_API_TRANSFER_URL=/api/transfer
+   VITE_API_TRANSFER_LIST_URL=/api/transfer-list
+   ```
+   > En [vite.config.ts](vite.config.ts), `createApiProxy` redirige `/api/*` en `dev` y `preview` hacia los microservicios en AWS API Gateway, ordenando las rutas por especificidad para evitar colisiones de prefijos (`/api/transfer-list` antes que `/api/transfer`).
 
-**Usuarios de prueba:**
+---
 
-| Email | Password | ID | Name |
+## Scripts Disponibles
+
+| Comando | Descripción |
+| :--- | :--- |
+| `pnpm dev` | Inicia el servidor de desarrollo con HMR y proxy local. |
+| `pnpm run build` | Verifica tipos (`tsc -b`) y genera el bundle de producción (`vite build`). |
+| `pnpm run preview` | Sirve localmente la build de producción con el proxy configurado. |
+| `pnpm test` | Ejecuta toda la suite de pruebas unitarias con Jest. |
+| `pnpm run test:watch` | Ejecuta Jest en modo interactivo (`--watch`). |
+| `pnpm run test:coverage` | Ejecuta las pruebas y genera el reporte de cobertura. |
+| `pnpm run lint` | Ejecuta ESLint sobre el proyecto. |
+
+---
+
+## Usuarios de Prueba
+
+Para iniciar sesión en `/login` puedes usar cualquiera de las credenciales de prueba configuradas en la API:
+
+| Email | Password | ID | Nombre |
 | :--- | :--- | :--- | :--- |
-| gabriel@topaz.com | 1111 | 1 | Gabriel Topaz |
-| alejo@topaz.com | 2222 | 2 | Alejo Topaz |
-| wilson@topaz.com | 3333 | 3 | Wilson Topaz |
-
-**Request Body:**
-```json
-{
-  "email": "string",
-  "password": "string"
-}
-```
-
-**Response:**
-```json
-{
-  "token": "string",
-  "user": {
-    "id": 0,
-    "name": "string",
-    "email": "string"
-  }
-}
-```
-
-**Códigos de Estado (Status Codes):**
-* **200 OK:** Inicio de sesión exitoso.
-* **401 Unauthorized:** Credenciales inválidas.
+| `gabriel@topaz.com` | `1111` | 1 | Gabriel Topaz |
+| `alejo@topaz.com` | `2222` | 2 | Alejo Topaz |
+| `wilson@topaz.com` | `3333` | 3 | Wilson Topaz |
 
 ---
 
-#### 2. Obtener Saldo
-**`GET /balance`**
-Obtiene el saldo actual de la cuenta del usuario.
-* **API Endpoint:** `https://2k0ic4z7s5.execute-api.us-east-1.amazonaws.com/default/balance`
-* **Token:** `fake-jwt-token`
+## Arquitectura y Estructura del Proyecto
 
-**Headers:**
+El código sigue **Screaming Architecture**: las carpetas principales reflejan los dominios de negocio de la aplicación en lugar de agrupar todo por tipo técnico. Cada *feature* encapsula sus propios servicios, *custom hooks*, componentes, páginas y pruebas unitarias.
+
 ```text
-Authorization: Bearer <TokenLogin>
+src/
+├── api/                                # Configuración transversal de red y tipos de API
+│   ├── env.ts                          # Variables de entorno tipadas
+│   ├── index.ts                        # Gestión de headers y token Bearer
+│   └── types/index.ts                  # Interfaces y enums de request/response
+├── app/                                # Punto de entrada de vistas globales y enrutamiento
+│   ├── Landing.tsx                     # Página pública de bienvenida (/)
+│   └── router/
+│       ├── ProtectedRoute.tsx          # Guard genérico basado en <Outlet />
+│       └── index.tsx                   # Definición de rutas públicas, privadas y fallback
+├── features/
+│   ├── auth/                           # Dominio de autenticación
+│   │   ├── autService.ts               # Llamada a POST /login y limpieza de sesión
+│   │   ├── components/LoginForm.tsx    # Formulario de login con validación
+│   │   ├── context/authContext.tsx     # Estado global de sesión (token, user, login, logout)
+│   │   └── pages/LoginPage.tsx         # Vista /login
+│   ├── balance/                        # Dominio de saldo
+│   │   ├── balanceService.ts           # Llamada a GET /balance
+│   │   ├── components/BalanceCard.tsx  # Tarjeta de saldo con skeleton y reintento
+│   │   ├── hooks/useBalance.ts         # Custom hook para consultar/refrescar el saldo
+│   │   └── pages/BalancePage.tsx       # Vista privada /balance (inicio tras login)
+│   └── transfers/                      # Dominio de transferencias
+│       ├── transferService.ts          # Llamadas a POST /transfer y GET /transferList
+│       ├── components/
+│       │   ├── TransferFilters.tsx     # Filtros por destinatario, monto y fecha
+│       │   ├── TransferForm.tsx        # Formulario para transferencia inmediata o programada
+│       │   └── TransferTable.tsx       # Listado responsivo (cards en móvil / tabla en desktop)
+│       ├── hooks/
+│       │   ├── useCreateTransfer.ts    # Custom hook para crear/programar transferencias
+│       │   └── useTransfers.ts         # Custom hook para listar transferencias
+│       └── pages/
+│           ├── CreateTransferPage.tsx  # Vista privada /transfer/new
+│           └── TransferPage.tsx        # Vista privada /transfer
+└── shared/                             # Primitivas UI reutilizables agnósticas al negocio
+    └── components/
+        ├── BancoLogo.tsx
+        ├── Button.tsx
+        ├── DashboardLayout.tsx         # Shell compartido con sidebar y <Outlet />
+        └── Input.tsx
 ```
-
-**Response:**
-```json
-{
-  "currency": "string",
-  "accountBalance": number
-}
-```
-
-**Códigos de Estado (Status Codes):**
-* **200 OK:** Saldo obtenido con éxito.
-* **401 Unauthorized:** Token de autenticación inválido.
 
 ---
 
-#### 3. Transferencia Bancaria
-**`POST /transfer`**
-Realiza una transferencia bancaria.
-* **API Endpoint:** `https://ofqx4zxgcf.execute-api.us-east-1.amazonaws.com/default/transfer`
-* **Token:** `fake-jwt-token`
+## Decisiones Técnicas Clave
 
-**Headers:**
-```text
-Authorization: Bearer <TokenLogin>
-```
-
-**Request Body:**
-```json
-{
-  "value": number,
-  "currency": "string",
-  "payeerDocument": "string",
-  "transferDate": "string" // Formato: YYYY-MM-DD
-}
-```
-
-**Response:**
-```json
-{
-  "status": "success" // o "error" dependiendo del resultado
-}
-```
-
-**Códigos de Estado (Status Codes):**
-* **200 OK:** Transferencia completada con éxito.
-* **400 Bad Request:** Datos de transferencia inválidos.
-* **401 Unauthorized:** Token de autenticación inválido.
+- **Enrutamiento y protección de rutas:** [`AuthProvider`](src/features/auth/context/authContext.tsx) envuelve a [`Router`](src/app/router/index.tsx). Las rutas privadas (`/balance`, `/transfer`, `/transfer/new`) están protegidas mediante [`ProtectedRoute`](src/app/router/ProtectedRoute.tsx) y comparten [`DashboardLayout`](src/shared/components/DashboardLayout.tsx) usando `<Outlet />`. Un usuario autenticado que intente acceder a `/login` es redirigido automáticamente a `/balance`, y uno no autenticado que intente entrar a rutas privadas es redirigido a `/login`.
+- **Consumo de microservicios:** cada dominio cuenta con su propio servicio y *custom hooks* (`useBalance`, `useTransfers`, `useCreateTransfer`) para manejar carga, errores, reintentos y limpieza segura en desmontaje, evitando sobrecargar el `AuthContext` con estado de servidor.
+- **Reglas de negocio en transferencias:**
+  - Las transferencias del **mismo día** validan que el monto no supere el saldo disponible obtenido desde `useBalance`.
+  - Las transferencias **programadas para una fecha futura** permiten montos superiores al saldo actual, mostrando un aviso informativo al usuario.
+  - El listado de transferencias realiza el filtrado en cliente (`useMemo`) por **nombre del destinatario**, **monto** y **fecha**.
 
 ---
 
-#### 4. Listar Transferencias
-**`GET /transferlist`**
-Obtiene una lista de las transferencias realizadas por el usuario.
-* **API Endpoint:** `https://n0qaa2fx3c.execute-api.us-east-1.amazonaws.com/default/transferList`
+## Documentación de Endpoints (Referencia API)
 
-**Headers:**
-```text
-Authorization: Bearer <TokenLogin>
-```
+- **Autenticación (`POST /login`):** `https://qf5k9fspl0.execute-api.us-east-1.amazonaws.com/default/login`
+  - Request: `{ "email": "string", "password": "string" }`
+  - Response: `{ "token": "string", "user": { "id": number, "name": "string", "email": "string" } }`
+- **Obtener Saldo (`GET /balance`):** `https://2k0ic4z7s5.execute-api.us-east-1.amazonaws.com/default/balance`
+  - Header: `Authorization: Bearer <TokenLogin>`
+  - Response: `{ "currency": "string", "accountBalance": number }`
+- **Transferencia Bancaria (`POST /transfer`):** `https://ofqx4zxgcf.execute-api.us-east-1.amazonaws.com/default/transfer`
+  - Header: `Authorization: Bearer <TokenLogin>`
+  - Request: `{ "value": number, "currency": "string", "payeerDocument": "string", "transferDate": "YYYY-MM-DD" }`
+  - Response: `{ "status": "success" | "error" }`
+- **Listar Transferencias (`GET /transferList`):** `https://n0qaa2fx3c.execute-api.us-east-1.amazonaws.com/default/transferList`
+  - Header: `Authorization: Bearer <TokenLogin>`
+  - Response real del servicio: `{ "message": "string", "transfers": [{ "value": number, "date": "YYYY-MM-DD", "currency": "string", "payeer": { "document": "string", "name": "string" } }] }`
 
-**Response:**
-```json
-[
-  {
-    "value": number,
-    "date": "string", // Formato: YYYY-MM-DD
-    "currency": "string",
-    "payeer": {
-      "document": "string",
-      "name": "string"
-    }
-  }
-]
-```
+---
 
-**Códigos de Estado (Status Codes):**
-* **200 OK:** Lista de transferencias obtenida con éxito.
-* **401 Unauthorized:** Token de autenticación inválido.
+## Disclaimer — Uso Responsable de Inteligencia Artificial
 
-# React + TypeScript + Vite
+Durante el desarrollo de este proyecto se emplearon herramientas de Inteligencia Artificial como **asistente de productividad** para acelerar la generación de bases iniciales de código, plantillas de pruebas unitarias y redacción técnica, bajo los siguientes principios de ingeniería responsable:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- **Dirección y arquitectura humana:** todas las decisiones de arquitectura y diseño (adopción de *Screaming Architecture*, separación por dominios, estrategia de *server state* mediante *custom hooks*, enrutamiento protegido con `<Outlet />`, configuración de proxy local y reglas de negocio) fueron definidas, evaluadas y dirigidas por el desarrollador.
+- **Revisión y modificación manual:** ninguna pieza generada por IA fue integrada sin inspección previa; el código base fue auditado, refactorizado y adaptado manualmente a los requisitos reales de la prueba técnica y del diseño visual objetivo.
+- **Validación empírica e integridad de contratos:** los tipos, servicios y flujos de UI fueron contrastados directamente contra las respuestas reales de los endpoints (corrigiendo discrepancias respecto a la especificación inicial), validando además semántica HTML/accesibilidad, compilación estricta de TypeScript y ejecución de pruebas unitarias con Jest y React Testing Library.
+- **Trazabilidad y control de calidad:** el desarrollo se ejecutó de forma incremental por funcionalidad mediante commits atómicos, asegurando que cada cambio cumpliera con el build y la suite de pruebas antes de avanzar.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
