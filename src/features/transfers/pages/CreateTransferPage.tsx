@@ -1,18 +1,28 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
 import { TransactionStatus, type TransactionRequest } from '@/api/types';
+import { useBalance } from '@/features/balance/hooks/useBalance';
 import { TransferForm } from '@/features/transfers/components/TransferForm';
 import { useCreateTransfer } from '@/features/transfers/hooks/useCreateTransfer';
 import { Button } from '@/shared/components/Button';
 
 export const CreateTransferPage = () => {
   const navigate = useNavigate();
+  const { balance, isLoading: isBalanceLoading, refetch: refetchBalance } = useBalance();
   const { createTransfer, data, isLoading, error, reset } = useCreateTransfer();
 
   const isSuccess = data?.status === TransactionStatus.SUCCESS;
 
   const handleSubmit = async (payload: TransactionRequest) => {
-    await createTransfer(payload);
+    const result = await createTransfer(payload);
+    if (result?.status === TransactionStatus.SUCCESS) {
+      void refetchBalance();
+    }
+  };
+
+  const handleCreateAnother = () => {
+    reset();
+    void refetchBalance();
   };
 
   return (
@@ -47,7 +57,7 @@ export const CreateTransferPage = () => {
                 <Button type="button" onClick={() => navigate('/transfer')}>
                   Ver transferencias
                 </Button>
-                <Button type="button" variant="secondary" onClick={reset}>
+                <Button type="button" variant="secondary" onClick={handleCreateAnother}>
                   Hacer otra transferencia
                 </Button>
               </div>
@@ -65,6 +75,9 @@ export const CreateTransferPage = () => {
               ? 'No se pudo completar la transferencia.'
               : null)
           }
+          availableBalance={balance?.accountBalance}
+          balanceCurrency={balance?.currency}
+          isBalanceLoading={isBalanceLoading}
         />
       )}
     </div>

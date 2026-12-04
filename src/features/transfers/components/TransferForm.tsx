@@ -14,9 +14,30 @@ interface TransferFormProps {
   onCancel: () => void;
   isSubmitting: boolean;
   submitError: string | null;
+  availableBalance?: number;
+  balanceCurrency?: string;
+  isBalanceLoading?: boolean;
 }
 
-const getTodayISO = (): string => new Date().toISOString().split('T')[0];
+const getTodayISO = (): string => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const formatBalance = (amount: number, currency: string): string => {
+  try {
+    return new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 2,
+    }).format(amount);
+  } catch {
+    return `${currency} ${amount.toLocaleString('es-CO', { minimumFractionDigits: 2 })}`;
+  }
+};
 
 /**
  * Form to perform an immediate transfer or schedule one for a future date.
@@ -26,6 +47,9 @@ export const TransferForm = ({
   onCancel,
   isSubmitting,
   submitError,
+  availableBalance,
+  balanceCurrency = 'USD',
+  isBalanceLoading = false,
 }: TransferFormProps) => {
   const today = getTodayISO();
   const [payeerDocument, setPayeerDocument] = useState('');
@@ -39,6 +63,11 @@ export const TransferForm = ({
   }>({});
 
   const isScheduled = transferDate > today;
+  const numericValue = Number(value);
+  const exceedsBalance =
+    availableBalance !== undefined &&
+    !Number.isNaN(numericValue) &&
+    numericValue > availableBalance;
 
   const validate = (): boolean => {
     const errors: {
@@ -51,9 +80,15 @@ export const TransferForm = ({
       errors.payeerDocument = 'Ingresa el documento del destinatario.';
     }
 
-    const numericValue = Number(value);
     if (!value || Number.isNaN(numericValue) || numericValue <= 0) {
       errors.value = 'Ingresa un monto válido mayor a 0.';
+    } else if (
+      !isScheduled &&
+      availableBalance !== undefined &&
+      numericValue > availableBalance
+    ) {
+      errors.value =
+        'Para transferencias del mismo día, el monto no puede superar tu saldo disponible.';
     }
 
     if (!transferDate) {
@@ -74,7 +109,7 @@ export const TransferForm = ({
 
     await onSubmit({
       payeerDocument: payeerDocument.trim(),
-      value: Number(value),
+      value: numericValue,
       currency,
       transferDate,
     });
@@ -83,6 +118,21 @@ export const TransferForm = ({
   return (
     <form onSubmit={handleSubmit} noValidate>
       <div className="rounded-md bg-gray-50 p-4 md:p-6">
+        {(isBalanceLoading || availableBalance !== undefined) && (
+          <div className="mb-4 rounded-md bg-white px-3 py-2 text-xs text-gray-600 shadow-xs">
+            {isBalanceLoading ? (
+              <span>Consultando saldo disponible...</span>
+            ) : (
+              <span>
+                Saldo disponible:{' '}
+                <strong className="text-gray-900">
+                  {formatBalance(availableBalance!, balanceCurrency)}
+                </strong>
+              </span>
+            )}
+          </div>
+        )}
+
         <div className="space-y-4">
           <Input
             label="Documento del destinatario"
@@ -111,6 +161,11 @@ export const TransferForm = ({
                 error={fieldErrors.value}
                 required
               />
+              {isScheduled && exceedsBalance && !fieldErrors.value && (
+                <p className="mt-1.5 text-xs font-medium text-amber-700">
+                  El monto supera tu saldo actual, pero está permitido al ser una transferencia programada.
+                </p>
+              )}
             </div>
 
             <div>
@@ -166,7 +221,10 @@ export const TransferForm = ({
         <Button type="button" variant="secondary" onClick={onCancel}>
           Cancelar
         </Button>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button
+          type="submit"
+          disabled={isSubmitting || (!isScheduled && isBalanceLoading)}
+        >
           {isSubmitting
             ? 'Procesando...'
             : isScheduled
