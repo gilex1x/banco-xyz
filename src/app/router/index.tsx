@@ -3,6 +3,7 @@ import { ProtectedRoute } from './ProtectedRoute';
 import { BalancePage } from '@/features/balance/pages/BalancePage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { TransferPage } from '@/features/transfers/pages/TransferPage';
+import { CreateTransferPage } from '@/features/transfers/pages/CreateTransferPage';
 import { LandingPage } from '@/app/Landing';
 import { DashboardLayout } from '@/shared/components/DashboardLayout';
 import { useAuth } from '@/features/auth/context/authContext';
@@ -22,6 +23,7 @@ export const Router = () => {
                     <Route element={<DashboardLayout />}>
                         <Route path="/balance" element={<BalancePage />} />
                         <Route path="/transfer" element={<TransferPage />} />
+                        <Route path="/transfer/new" element={<CreateTransferPage />} />
                     </Route>
                 </Route>
 

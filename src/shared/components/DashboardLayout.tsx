@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   ArrowsRightLeftIcon,
   HomeIcon,
+  PaperAirplaneIcon,
   PowerIcon,
 } from '@heroicons/react/24/outline';
 import { BancoLogo } from '@/shared/components/BancoLogo';
@@ -10,6 +11,7 @@ import { useAuth } from '@/features/auth/context/authContext';
 const NAV_ITEMS = [
   { name: 'Inicio', to: '/balance', icon: HomeIcon },
   { name: 'Transferencias', to: '/transfer', icon: ArrowsRightLeftIcon },
+  { name: 'Nueva Transferencia', to: '/transfer/new', icon: PaperAirplaneIcon },
 ];
 
 /**
