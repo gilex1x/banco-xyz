@@ -7,7 +7,7 @@ interface AuthContextValue {
     user: User | null;
     token: string | null;
     isAuthenticated: boolean;
-    login: (credentials: LoginRequest) => void;
+    login: (credentials: LoginRequest) => Promise<void>;
     logout: () => void;
 }
 
@@ -26,6 +26,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, []);
 
     const logout = useCallback(() => {
+        authService.logout();
         setToken(null);
         setUser(null);
     }, []);

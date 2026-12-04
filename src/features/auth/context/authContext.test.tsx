@@ -7,6 +7,7 @@ import type { LoginRequest, LoginResponse } from '@/api/types';
 jest.mock('@/features/auth/autService', () => ({
   authService: {
     login: jest.fn(),
+    logout: jest.fn(),
   },
 }));
 
@@ -86,6 +87,7 @@ describe('Test AuthContext cases:', () => {
         result.current.logout();
       });
 
+      expect(authService.logout).toHaveBeenCalledTimes(1);
       expect(result.current.token).toBeNull();
       expect(result.current.user).toBeNull();
       expect(result.current.isAuthenticated).toBe(false);
