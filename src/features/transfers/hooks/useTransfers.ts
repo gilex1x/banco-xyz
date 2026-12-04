@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { transferService } from '@/features/transfers/transferService';
-import type { TransactionListResponse } from '@/api/types';
+import type { Transaction } from '@/api/types';
 
 interface UseTransfersResult {
-  transfers: TransactionListResponse;
+  transfers: Transaction[];
   isLoading: boolean;
   error: string | null;
   refetch: () => Promise<void>;
@@ -13,7 +13,7 @@ interface UseTransfersResult {
  * Fetches and manages the list of user transfers.
  */
 export const useTransfers = (): UseTransfersResult => {
-  const [transfers, setTransfers] = useState<TransactionListResponse>([]);
+  const [transfers, setTransfers] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const isMountedRef = useRef(true);

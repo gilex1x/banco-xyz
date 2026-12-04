@@ -1,6 +1,11 @@
 import { env } from '@/api/env';
 import { getHeaders } from '@/api';
-import type { TransactionListResponse, CreateTransactionResponse, TransactionRequest } from '@/api/types';
+import type {
+    Transaction,
+    TransactionListResponse,
+    CreateTransactionResponse,
+    TransactionRequest,
+} from '@/api/types';
 
 export const transferService = {
 
@@ -18,7 +23,7 @@ export const transferService = {
         return response.json();
 
     },
-    listTransfers: async (): Promise<TransactionListResponse> => {
+    listTransfers: async (): Promise<Transaction[]> => {
         const response = await fetch(env.apiTransferListUrl, {
             method: 'GET',
             headers: getHeaders(),
@@ -28,6 +33,7 @@ export const transferService = {
             throw new Error('Failed to list transfers');
         }
 
-        return response.json();
+        const data: TransactionListResponse | Transaction[] = await response.json();
+        return Array.isArray(data) ? data : (data.transfers ?? []);
     }
 }

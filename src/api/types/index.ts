@@ -44,7 +44,10 @@ export interface TransactionRequest {
   transferDate: string;
 }
 
-export type TransactionListResponse = Transaction[];
+export interface TransactionListResponse {
+  message: string;
+  transfers: Transaction[];
+}
 
 export interface CreateTransactionResponse {
   status: TransactionStatus;

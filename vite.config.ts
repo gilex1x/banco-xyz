@@ -16,8 +16,11 @@ const API_ENDPOINTS: Record<string, string> = {
  * CORS failures against the AWS API Gateway endpoints.
  */
 function createApiProxy(endpoints: Record<string, string>): Record<string, ProxyOptions> {
+  // Match more specific prefixes (e.g. /api/transfer-list) before shorter ones (/api/transfer).
+  const sortedEntries = Object.entries(endpoints).sort(([a], [b]) => b.length - a.length)
+
   return Object.fromEntries(
-    Object.entries(endpoints).map(([localPath, remoteUrl]) => {
+    sortedEntries.map(([localPath, remoteUrl]) => {
       const { origin, pathname } = new URL(remoteUrl)
       return [
         localPath,

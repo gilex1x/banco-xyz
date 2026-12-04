@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useTransfers } from './useTransfers';
 import { transferService } from '@/features/transfers/transferService';
-import type { TransactionListResponse } from '@/api/types';
+import type { Transaction } from '@/api/types';
 
 jest.mock('@/features/transfers/transferService', () => ({
   transferService: {
@@ -10,7 +10,7 @@ jest.mock('@/features/transfers/transferService', () => ({
 }));
 
 describe('useTransfers', () => {
-  const mockTransfers: TransactionListResponse = [
+  const mockTransfers: Transaction[] = [
     {
       value: 250,
       date: '2026-12-01',
@@ -58,7 +58,7 @@ describe('useTransfers', () => {
   });
 
   it('refetches transfers when refetch is called', async () => {
-    const updatedTransfers: TransactionListResponse = [
+    const updatedTransfers: Transaction[] = [
       ...mockTransfers,
       {
         value: 500,
