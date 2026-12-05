@@ -8,7 +8,7 @@ Aplicación web de banca digital desarrollada con **React**, **TypeScript**, **V
 
 ## Stack Tecnológico
 
-- **UI & Framework:** React 19, TypeScript, Vite 8
+- **UI:** React 19, TypeScript, Vite 8
 - **Enrutamiento:** React Router DOM 7
 - **Estilos e Iconografía:** Tailwind CSS v4 (`@tailwindcss/vite`), Heroicons (`@heroicons/react`)
 - **Pruebas Unitarias:** Jest 30, React Testing Library, `ts-jest`, `jest-environment-jsdom`
